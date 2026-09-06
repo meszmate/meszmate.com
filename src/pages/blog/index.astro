@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BackLink from "@/components/BackLink.astro";
+import Row from "@/components/Row.astro";
+import { getPosts } from "@/lib/posts";
+
+const posts = await getPosts();
+
+const shortDate = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<BaseLayout
+  title="Blog"
+  description="Notes on systems programming and developer tools, by Matthew Meszaros."
+>
+  <main class="mx-auto max-w-2xl px-6 py-14">
+    <BackLink />
+
+    <h1
+      class="mt-8 font-display text-4xl leading-none tracking-tight text-ink"
+    >
+      Writing<span class="text-accent">.</span>
+    </h1>
+
+    <div class="mt-8">
+      {
+        posts.length === 0 ? (
+          <p class="py-10 text-sm text-muted">
+            Nothing published yet. Drop an <code>.mdx</code> file in{" "}
+            <code>content/blog/</code>.
+          </p>
+        ) : (
+          posts.map((post) => (
+            <Row
+              href={`/blog/${post.id}`}
+              name={post.data.title}
+              meta={shortDate(post.data.date)}
+            />
+          ))
+        )
+      }
+    </div>
+
+    <p class="mt-10 border-t border-line pt-6 font-mono text-[0.72rem] text-faint">
+      <a href="/feed.xml" class="transition-colors hover:text-accent">RSS</a>
+    </p>
+  </main>
+</BaseLayout>

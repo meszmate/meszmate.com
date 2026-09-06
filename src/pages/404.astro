@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BackLink from "@/components/BackLink.astro";
+---
+
+<BaseLayout title="Not found" noindex>
+  <main
+    class="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 px-6"
+  >
+    <h1 class="font-display text-4xl tracking-tight text-ink">
+      Nothing here<span class="text-accent">.</span>
+    </h1>
+    <BackLink />
+  </main>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import Icon from "@/components/Icon.astro";
+import Row from "@/components/Row.astro";
+import { getPosts } from "@/lib/posts";
+
+interface Props {
+  limit?: number;
+  label?: string;
+}
+
+const { limit = 6, label = "Writing" } = Astro.props;
+
+const posts = (await getPosts()).slice(0, limit);
+
+const shortDate = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<div>
+  <p class="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-faint">
+    {label}
+  </p>
+
+  {
+    posts.length === 0 ? (
+      <p class="text-sm text-muted">Nothing published yet.</p>
+    ) : (
+      posts.map((post) => (
+        <Row
+          href={`/blog/${post.id}`}
+          name={post.data.title}
+          meta={shortDate(post.data.date)}
+        />
+      ))
+    )
+  }
+
+  <a
+    href="/blog"
+    class="group mt-2.5 inline-flex items-center gap-1.5 text-[0.8rem] text-accent"
+  >
+    All posts
+    <Icon
+      name="arrow"
+      class="size-3 transition-transform duration-300 group-hover:translate-x-1"
+    />
+  </a>
+</div>

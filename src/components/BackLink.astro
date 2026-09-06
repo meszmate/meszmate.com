@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  label?: string;
+}
+
+const { href = "/", label = "meszmate" } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group inline-flex items-center gap-1.5 font-mono text-[0.78rem] text-muted transition-colors hover:text-accent"
+>
+  <Icon
+    name="arrow"
+    class="size-3 rotate-180 transition-transform duration-300 group-hover:-translate-x-1"
+  />
+  {label}
+</a>

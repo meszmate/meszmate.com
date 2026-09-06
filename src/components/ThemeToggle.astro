@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle colour theme"
+  class="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
+>
+  <Icon name="sun" class="size-4 dark:hidden" />
+  <Icon name="moon" class="hidden size-4 dark:block" />
+</button>
+
+<script>
+  // Delegated so it survives Astro view transitions and multiple instances.
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement | null)?.closest(
+      "[data-theme-toggle]",
+    );
+    if (!button) return;
+
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage can be unavailable in private mode. The theme still applies.
+    }
+  });
+</script>
