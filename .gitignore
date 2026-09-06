@@ -10,3 +10,4 @@ yarn-error.log*
 .env.production
 .vercel
 *.tsbuildinfo
+package-lock.json

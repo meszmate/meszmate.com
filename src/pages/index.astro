@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
-import WritingList from "@/components/home/WritingList.astro";
 import { dmUrl, products, site, socials } from "@/lib/site";
 import avatar from "@/assets/avatar.jpg";
 import banner from "@/assets/banner.jpg";
@@ -91,10 +90,6 @@ import banner from "@/assets/banner.jpg";
               ))
             }
           </div>
-        </div>
-
-        <div class="border-t border-line pt-5 sm:pt-6">
-          <WritingList limit={3} />
         </div>
 
         <p class="font-mono text-[0.72rem] leading-relaxed text-faint">
